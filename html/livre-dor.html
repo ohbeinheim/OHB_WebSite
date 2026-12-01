@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Livre d'Or — Orchestre d'Harmonie de Beinheim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold:       #FFFFFF;
+      --gold-light: #E8E8E8;
+      --gold-pale:  #C8C8C8;
+      --noir:       #0D0D0D;
+      --dark:       #141414;
+      --dark-2:     #1A1A1A;
+      --dark-3:     #2A2A2A;
+      --light:      #F2F2F2;
+      --white:      #FFFFFF;
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-body:    'Lato', 'Helvetica Neue', sans-serif;
+      --radius:     4px;
+      --transition: .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--noir);
+      color: var(--light);
+      font-family: var(--ff-body);
+      line-height: 1.7;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      width: min(860px, 100%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--dark-3);
+    }
+
+    .label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      color: var(--white);
+      margin-top: .35rem;
+    }
+
+    .hero p {
+      color: var(--gold-pale);
+      font-size: .95rem;
+      margin-top: .4rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 14px auto;
+    }
+
+    /* Le Livre ouvert */
+    .book {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--dark-2);
+      border: 1px solid var(--dark-3);
+      border-radius: var(--radius);
+      min-height: 360px;
+      position: relative;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .55);
+      overflow: hidden;
+    }
+
+    /* Reliure centrale */
+    .book::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold-pale), transparent);
+      opacity: .35;
+    }
+
+    .page {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .page.turning {
+      opacity: .35;
+      transform: scale(.99);
+    }
+
+    .page--left {
+      background: linear-gradient(90deg, var(--dark-2) 92%, rgba(0, 0, 0, .28) 100%);
+    }
+
+    .page--right {
+      background: linear-gradient(270deg, var(--dark-2) 92%, rgba(0, 0, 0, .28) 100%);
+    }
+
+    .entry__meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: .74rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      margin-bottom: 14px;
+    }
+
+    .entry__badge {
+      border: 1px solid var(--dark-3);
+      padding: 2px 8px;
+      border-radius: var(--radius);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .entry__quote {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 1.45rem;
+      line-height: 1.45;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .entry__track {
+      font-size: .85rem;
+      color: var(--gold-pale);
+      margin-bottom: 16px;
+    }
+
+    .entry__author {
+      padding-top: 12px;
+      border-top: 1px solid var(--dark-3);
+      font-weight: 700;
+      color: var(--gold);
+      font-size: .9rem;
+    }
+
+    .page__num {
+      margin-top: 18px;
+      font-size: .75rem;
+      letter-spacing: .15em;
+      color: var(--gold-pale);
+      text-align: right;
+    }
+
+    .page--left .page__num {
+      text-align: left;
+    }
+
+    .book-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      padding: .72rem 1.4rem;
+      font-family: var(--ff-body);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: var(--noir);
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+
+    .btn--filled {
+      background: var(--gold);
+      color: var(--noir);
+    }
+
+    .btn--filled:hover {
+      background: var(--gold-light);
+    }
+
+    .page-indicator {
+      font-size: .82rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+    }
+
+    /* Formulaire pour signer le livre */
+    .sign-box {
+      background: var(--dark-2);
+      border: 1px solid var(--dark-3);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .sign-box h2 {
+      font-family: var(--ff-display);
+      font-size: 1.9rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .sign-box p {
+      color: var(--gold-pale);
+      font-size: .92rem;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--dark);
+      border: 1px solid var(--dark-3);
+      border-radius: var(--radius);
+      color: var(--white);
+      font-family: var(--ff-body);
+      font-size: .95rem;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+      margin-bottom: 16px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: .9rem;
+      color: var(--gold);
+    }
+
+    @media (max-width: 720px) {
+      .book {
+        grid-template-columns: 1fr;
+      }
+      .book::after {
+        display: none;
+      }
+      .page--right {
+        border-top: 1px solid var(--dark-3);
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="label" href="/html/index.html">← Orchestre d'Harmonie de Beinheim</a>
+      <a class="label" href="/html/programme.html">Programme du concert</a>
+    </div>
+
+    <header class="hero">
+      <div class="label">Souvenirs &amp; Impressions</div>
+      <h1>Livre d'Or de l'OHB</h1>
+      <p>Feuilletez les mots du public et laissez votre trace après le concert.</p>
+      <div class="divider"></div>
+    </header>
+
+    <section aria-label="Pages du livre d'or">
+      <div id="bookSpread" class="book">
+        <article id="leftPage" class="page page--left"></article>
+        <article id="rightPage" class="page page--right"></article>
+      </div>
+
+      <div class="book-nav">
+        <button id="prevBtn" class="btn" type="button">← Page précédente</button>
+        <span id="pageIndicator" class="page-indicator">Pages 1–2</span>
+        <button id="nextBtn" class="btn" type="button">Page suivante →</button>
+      </div>
+    </section>
+
+    <section class="sign-box">
+      <h2>Signer le livre d'or</h2>
+      <p>Votre message apparaîtra dans le livre après validation.</p>
+
+      <form id="guestbookForm">
+        <div class="form-grid">
+          <div>
+            <label for="authorInput">Votre prénom / nom</label>
+            <input id="authorInput" type="text" required maxlength="50" placeholder="Ex. Claire M." />
+          </div>
+          <div>
+            <label for="concertInput">Concert / Soirée</label>
+            <input id="concertInput" type="text" value="Concert d'Hiver — Beinheim" maxlength="60" />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="trackInput">Morceau coup de cœur (optionnel)</label>
+          <input id="trackInput" type="text" maxlength="60" placeholder="Ex. Il était une fois dans l'Ouest" />
+        </div>
+
+        <div>
+          <label for="messageInput">Votre message pour l'orchestre</label>
+          <textarea id="messageInput" required maxlength="320" placeholder="Un mot sur l'ambiance, un morceau ou les musiciens..."></textarea>
+        </div>
+
+        <button class="btn btn--filled" type="submit">Inscrire dans le livre</button>
+        <div id="statusMsg" class="status-msg" role="status"></div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // URL de ton Google Apps Script (à renseigner une fois déployé)
+    const SCRIPT_URL = "";
+
+    const DEFAULT_ENTRIES = [
+      {
+        author: "Famille Weber",
+        concert: "Concert de Printemps",
+        track: "Star Wars",
+        date: "2026",
+        message: "Une superbe énergie sur scène ! Mention spéciale aux cuivres sur les musiques de film, on a passé une excellente soirée."
+      },
+      {
+        author: "Jean-Luc K.",
+        concert: "Concert d'Hiver",
+        track: "Il était une fois dans l'Ouest",
+        date: "2026",
+        message: "Toujours un vrai plaisir de venir écouter l'orchestre à Beinheim. Bravo à tous les musiciens et au chef !"
+      },
+      {
+        author: "Sophie & Léa",
+        concert: "Concert à Beinheim",
+        track: "Gladiator",
+        date: "2026",
+        message: "Ambiance chaleureuse du début à la fin, et le programme sur téléphone est super pratique pendant le concert."
+      },
+      {
+        author: "Marc R.",
+        concert: "Concert Annuel",
+        track: "Tout le programme",
+        date: "2026",
+        message: "Quel beau répertoire varié ! Merci pour ce moment musical partagé avec tout le village."
+      }
+    ];
+
+    let entries = [];
+    let spreadIndex = 0; // chaque double-page affiche 2 avis (0, 2, 4...)
+
+    function loadLocalEntries() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("ohb_guestbook") || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function fetchEntries() {
+      if (SCRIPT_URL) {
+        try {
+          const res = await fetch(SCRIPT_URL);
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            entries = data;
+            renderSpread();
+            return;
+          }
+        } catch (_) {}
+      }
+      entries = [...loadLocalEntries(), ...DEFAULT_ENTRIES];
+      renderSpread();
+    }
+
+    function renderPage(el, item, pageNumber) {
+      if (!item) {
+        el.innerHTML = `
+          <div>
+            <div class="entry__meta"><span>Page libre</span></div>
+            <p class="entry__quote">« Cette page attend votre mot après le prochain morceau... »</p>
+          </div>
+          <div class="page__num">Page ${pageNumber}</div>
+        `;
+        return;
+      }
+
+      const trackLine = item.track
+        ? `<div class="entry__track">Coup de cœur : <strong>${escapeHtml(item.track)}</strong></div>`
+        : "";
+
+      el.innerHTML = `
+        <div>
+          <div class="entry__meta">
+            <span class="entry__badge">${escapeHtml(item.concert || "Concert OHB")}</span>
+            <span>${escapeHtml(item.date || "")}</span>
+          </div>
+          <p class="entry__quote">« ${escapeHtml(item.message)} »</p>
+          ${trackLine}
+        </div>
+        <div>
+          <div class="entry__author">— ${escapeHtml(item.author)}</div>
+          <div class="page__num">Page ${pageNumber}</div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderSpread() {
+      const leftEl = document.getElementById("leftPage");
+      const rightEl = document.getElementById("rightPage");
+      leftEl.classList.add("turning");
+      rightEl.classList.add("turning");
+
+      setTimeout(() => {
+        renderPage(leftEl, entries[spreadIndex], spreadIndex + 1);
+        renderPage(rightEl, entries[spreadIndex + 1], spreadIndex + 2);
+        leftEl.classList.remove("turning");
+        rightEl.classList.remove("turning");
+      }, 140);
+
+      const totalPages = Math.max(2, Math.ceil(entries.length / 2) * 2);
+      document.getElementById("pageIndicator").textContent =
+        `Pages ${spreadIndex + 1}–${spreadIndex + 2} sur ${totalPages}`;
+      document.getElementById("prevBtn").disabled = spreadIndex === 0;
+      document.getElementById("nextBtn").disabled = spreadIndex + 2 >= entries.length;
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (spreadIndex >= 2) {
+        spreadIndex -= 2;
+        renderSpread();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (spreadIndex + 2 < entries.length) {
+        spreadIndex += 2;
+        renderSpread();
+      }
+    });
+
+    document.getElementById("guestbookForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusMsg = document.getElementById("statusMsg");
+      const newEntry = {
+        author: document.getElementById("authorInput").value.trim(),
+        concert: document.getElementById("concertInput").value.trim(),
+        track: document.getElementById("trackInput").value.trim(),
+        message: document.getElementById("messageInput").value.trim(),
+        date: new Date().toLocaleDateString("fr-FR", { month: "short", year: "numeric" })
+      };
+
+      if (SCRIPT_URL) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newEntry)
+          });
+          statusMsg.textContent = "Merci ! Votre message a bien été envoyé et sera affiché après validation.";
+          e.target.reset();
+          return;
+        } catch (_) {}
+      }
+
+      // Mode démo local tant que SCRIPT_URL n'est pas configuré
+      const local = loadLocalEntries();
+      local.unshift(newEntry);
+      localStorage.setItem("ohb_guestbook", JSON.stringify(local));
+      entries = [...local, ...DEFAULT_ENTRIES];
+      spreadIndex = 0;
+      renderSpread();
+      statusMsg.textContent = "Merci ! Votre mot a été ajouté en tête du livre (aperçu local).";
+      e.target.reset();
+    });
+
+    fetchEntries();
+  </script>
+</body>
+</html>
