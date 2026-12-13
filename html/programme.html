@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programme du Concert — Orchestre d'Harmonie de Beinheim</title>
+  <meta name="description" content="Programme détaillé, ordre des morceaux et anecdotes du concert de l'Orchestre d'Harmonie de Beinheim." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Programme du Concert — Orchestre d'Harmonie de Beinheim" />
+  <meta property="og:description" content="Retrouvez l'ordre des morceaux, les anecdotes et les informations de la soirée sur votre mobile." />
+  <meta property="og:url" content="https://orchestrebeinheim.com/programme.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lato:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold:       #FFFFFF;
+      --gold-light: #E8E8E8;
+      --gold-pale:  #C8C8C8;
+      --noir:       #0D0D0D;
+      --dark:       #141414;
+      --dark-2:     #1A1A1A;
+      --dark-3:     #2A2A2A;
+      --mid:        #5A5A5A;
+      --light:      #F2F2F2;
+      --white:      #FFFFFF;
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-body:    'Lato', 'Helvetica Neue', sans-serif;
+      --radius:     4px;
+      --transition: .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    [data-theme="light"] {
+      --gold:       #3A2A1A;
+      --gold-light: #5C4030;
+      --gold-pale:  #8A6A50;
+      --noir:       #FAF7F2;
+      --dark:       #F3EDE4;
+      --dark-2:     #EDE5D8;
+      --dark-3:     #D9CEBA;
+      --mid:        #9A8A78;
+      --light:      #2A1A0E;
+      --white:      #1A0E05;
+    }
+
+    body.theater-mode {
+      --noir:      #050505;
+      --dark:      #090909;
+      --dark-2:    #0E0E0E;
+      --dark-3:    #1C1C1C;
+      --light:     #C8C8C8;
+      --gold:      #C8C8C8;
+      --gold-pale: #8E8E8E;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--noir);
+      color: var(--light);
+      font-family: var(--ff-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background-color .4s ease, color .3s ease;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--gold-light);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--ff-display);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: .02em;
+      color: var(--white);
+    }
+
+    .label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1rem 0 1.4rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.5rem;
+      font-family: var(--ff-body);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      border-radius: var(--radius);
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: var(--noir);
+    }
+
+    .btn--sm {
+      padding: .48rem .9rem;
+      font-size: .7rem;
+      letter-spacing: .13em;
+    }
+
+    .container {
+      width: min(680px, 92vw);
+      margin: 0 auto;
+      padding: 24px 0 64px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--dark-3);
+    }
+
+    .topbar__controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card,
+    .note-box {
+      background: var(--dark-2);
+      border: 1px solid var(--dark-3);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      margin-bottom: 20px;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(2.1rem, 6vw, 3rem);
+      margin-top: .45rem;
+    }
+
+    .hero-card__sub {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--gold-pale);
+      margin-top: .45rem;
+    }
+
+    .hero-card__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--dark-3);
+      font-size: .86rem;
+      color: var(--gold-pale);
+    }
+
+    .note-box h2 {
+      font-size: 1.55rem;
+      margin-top: .35rem;
+      margin-bottom: .65rem;
+    }
+
+    .note-box p {
+      font-size: .95rem;
+      color: var(--light);
+    }
+
+    .note-box__sig {
+      margin-top: .85rem;
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold-pale);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .toolbar .nav-pill {
+      flex: 1 1 130px;
+      text-align: center;
+      padding: .68rem .9rem;
+      background: var(--dark);
+      border: 1px solid var(--dark-3);
+      border-radius: var(--radius);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--light);
+      transition: all var(--transition);
+    }
+
+    .toolbar .nav-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .part-title {
+      font-size: clamp(1.65rem, 4vw, 2.15rem);
+      margin-bottom: .25rem;
+    }
+
+    .part-hint {
+      font-size: .85rem;
+      color: var(--gold-pale);
+      margin-bottom: 16px;
+    }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .track {
+      background: var(--dark-2);
+      border: 1px solid var(--dark-3);
+      border-radius: var(--radius);
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .track.open {
+      background: var(--dark);
+      border-color: var(--gold-pale);
+    }
+
+    .track.is-current {
+      border-color: var(--gold);
+      background: var(--dark);
+    }
+
+    .track__btn {
+      width: 100%;
+      background: none;
+      border: none;
+      color: inherit;
+      padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      font-family: var(--ff-body);
+    }
+
+    .track__num {
+      font-family: var(--ff-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .track__title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .track__title {
+      font-family: var(--ff-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .track__live-badge {
+      display: none;
+      font-family: var(--ff-body);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--radius);
+      background: var(--gold);
+      color: var(--noir);
+    }
+
+    .track.is-current .track__live-badge {
+      display: inline-block;
+    }
+
+    .track__composer {
+      display: block;
+      font-size: .85rem;
+      color: var(--gold-pale);
+      margin-top: 3px;
+    }
+
+    .track__toggle {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .track__body {
+      display: none;
+      padding: 0 18px 18px 68px;
+      font-size: .95rem;
+      color: var(--light);
+    }
+
+    .track.open .track__body {
+      display: block;
+    }
+
+    .track__tag {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--dark-3);
+      padding: 2px 8px;
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    .track__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--dark-3);
+    }
+
+    .track__link {
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold-pale);
+      padding-bottom: 2px;
+    }
+
+    .intermission {
+      margin: 28px 0;
+      padding: 18px;
+      background: var(--dark);
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      text-align: center;
+    }
+
+    .intermission strong {
+      display: block;
+      font-family: var(--ff-display);
+      font-size: 1.45rem;
+      color: var(--white);
+      letter-spacing: .04em;
+    }
+
+    .intermission span {
+      font-size: .88rem;
+      color: var(--gold-pale);
+    }
+
+    .footer-box {
+      margin-top: 36px;
+      background: var(--dark-2);
+      border: 1px solid var(--dark-3);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .footer-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-box p {
+      font-size: .92rem;
+      color: var(--gold-pale);
+      margin-bottom: 16px;
+    }
+
+    .footer-box__actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .track__body {
+        padding: 0 16px 16px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="label" href="index.html">← Orchestre d'Harmonie de Beinheim</a>
+      <div class="topbar__controls">
+        <button id="theaterBtn" class="btn btn--sm" type="button">Salle sombre</button>
+        <button id="themeBtn" class="btn btn--sm" type="button">Thème clair</button>
+      </div>
+    </div>
+
+    <header class="hero-card">
+      <div class="label">Programme · Mode Concert</div>
+      <h1 id="concertTitle"></h1>
+      <div id="concertSubtitle" class="hero-card__sub"></div>
+      <div class="divider"></div>
+      <div id="concertMeta" class="hero-card__meta"></div>
+    </header>
+
+    <section class="note-box" aria-label="Mot de la soirée">
+      <div class="label">Bienvenue</div>
+      <h2 id="noteHeading"></h2>
+      <p id="noteText"></p>
+      <div id="noteSignature" class="note-box__sig"></div>
+    </section>
+
+    <nav class="toolbar" aria-label="Navigation du programme">
+      <a class="nav-pill" href="#partie-1">1ère Partie</a>
+      <a class="nav-pill" href="#partie-2">2ème Partie</a>
+      <button id="jumpCurrentBtn" class="btn btn--sm" type="button">Morceau en cours</button>
+      <button id="toggleAllBtn" class="btn btn--sm" type="button">Tout déplier</button>
+    </nav>
+
+    <section id="partie-1">
+      <div class="label">Programme</div>
+      <h2 class="part-title">Première Partie</h2>
+      <p class="part-hint">Touchez un morceau pour lire l'anecdote ou le marquer comme morceau en cours.</p>
+      <div id="part1List" class="track-list"></div>
+    </section>
+
+    <div class="intermission">
+      <strong id="intermissionTitle"></strong>
+      <span id="intermissionText"></span>
+    </div>
+
+    <section id="partie-2">
+      <div class="label">Programme</div>
+      <h2 class="part-title">Deuxième Partie</h2>
+      <p class="part-hint">Touchez un morceau pour lire l'anecdote ou le marquer comme morceau en cours.</p>
+      <div id="part2List" class="track-list"></div>
+    </section>
+
+    <footer class="footer-box">
+      <h3>Orchestre d'Harmonie de Beinheim</h3>
+      <p>Retrouvez l'agenda complet, la galerie et les informations pour rejoindre l'orchestre.</p>
+      <div class="footer-box__actions">
+        <a class="btn btn--sm" href="concerts.html">Tous les concerts</a>
+        <a class="btn btn--sm" href="contact.html">Nous contacter</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Modifie uniquement cet objet avant chaque concert
+    const CONCERT_DATA = {
+      title: "Concert d'Hiver",
+      subtitle: "Aimer. Jouer. Vibrer. — Depuis 2001 à Beinheim",
+      date: "Dimanche 17 Janvier 2027",
+      place: "Salle polyvalente — Beinheim",
+      noteHeading: "Mot de l'orchestre",
+      noteText: "Nous sommes heureux de vous retrouver pour partager ce programme varié, entre grandes musiques de film, pages d'harmonie et moments conviviaux.",
+      noteSignature: "Les musiciens et la direction musicale de l'OHB",
+      intermissionTitle: "Entracte",
+      intermissionText: "Buvette et échanges avec les musiciens et bénévoles de l'OHB",
+      part1: [
+        {
+          title: "Ouverture Solennelle",
+          composer: "Répertoire d'harmonie",
+          tag: "Ouverture",
+          note: "Une pièce d'ouverture lumineuse qui réunit bois, cuivres et percussions dès les premières mesures.",
+          mediaUrl: ""
+        },
+        {
+          title: "Il était une fois dans l'Ouest",
+          composer: "Ennio Morricone",
+          tag: "Cinéma",
+          note: "Écrite en 1968 pour le film de Sergio Leone, cette partition associe à chaque personnage un thème musical reconnaissable.",
+          mediaUrl: ""
+        },
+        {
+          title: "Gladiator",
+          composer: "Hans Zimmer & Lisa Gerrard",
+          tag: "Épopée",
+          note: "Un contraste marqué entre la puissance rythmique des percussions et la sobriété lyrique des thèmes principaux.",
+          mediaUrl: ""
+        }
+      ],
+      part2: [
+        {
+          title: "James Bond 007",
+          composer: "Monty Norman / John Barry",
+          tag: "Classique pop",
+          note: "Un clin d'œil aux grandes bandes originales de la saga, où les cuivres portent l'énergie du thème.",
+          mediaUrl: ""
+        },
+        {
+          title: "Star Wars",
+          composer: "John Williams",
+          tag: "Grande musique de film",
+          note: "Un répertoire symphonique très apprécié en concert pour ses thèmes contrastés et sa dynamique d'ensemble.",
+          mediaUrl: ""
+        }
+      ]
+    };
+
+    document.getElementById("concertTitle").textContent = CONCERT_DATA.title;
+    document.getElementById("concertSubtitle").textContent = CONCERT_DATA.subtitle;
+    document.getElementById("concertMeta").innerHTML =
+      `<span>${CONCERT_DATA.date}</span><span>·</span><span>${CONCERT_DATA.place}</span>`;
+    document.getElementById("noteHeading").textContent = CONCERT_DATA.noteHeading;
+    document.getElementById("noteText").textContent = CONCERT_DATA.noteText;
+    document.getElementById("noteSignature").textContent = CONCERT_DATA.noteSignature;
+    document.getElementById("intermissionTitle").textContent = CONCERT_DATA.intermissionTitle;
+    document.getElementById("intermissionText").textContent = CONCERT_DATA.intermissionText;
+
+    let currentTrackId = "track-1";
+
+    function updateCurrentState() {
+      document.querySelectorAll(".track").forEach((card) => {
+        const active = card.dataset.trackId === currentTrackId;
+        card.classList.toggle("is-current", active);
+        const markBtn = card.querySelector(".mark-current-btn");
+        if (markBtn) {
+          markBtn.textContent = active ? "En cours" : "Marquer en cours";
+        }
+      });
+    }
+
+    function renderTracks(containerId, items, startNum) {
+      const container = document.getElementById(containerId);
+      items.forEach((track, i) => {
+        const idx = startNum + i;
+        const num = String(idx).padStart(2, "0");
+        const trackId = `track-${idx}`;
+        const isFirst = idx === 1;
+        const card = document.createElement("article");
+        card.className = "track" + (isFirst ? " open" : "");
+        card.dataset.trackId = trackId;
+
+        const mediaLink = track.mediaUrl
+          ? `<a class="track__link" href="${track.mediaUrl}" target="_blank" rel="noopener noreferrer">Écouter un extrait</a>`
+          : "";
+
+        card.innerHTML = `
+          <button class="track__btn" type="button" aria-expanded="${isFirst}">
+            <span class="track__num">${num}</span>
+            <span>
+              <span class="track__title-row">
+                <span class="track__title">${track.title}</span>
+                <span class="track__live-badge">En cours</span>
+              </span>
+              <span class="track__composer">${track.composer}</span>
+            </span>
+            <span class="track__toggle">${isFirst ? "Fermer −" : "Lire +"}</span>
+          </button>
+          <div class="track__body">
+            <span class="track__tag">${track.tag}</span>
+            <p>${track.note}</p>
+            <div class="track__actions">
+              <button class="btn btn--sm mark-current-btn" type="button">Marquer en cours</button>
+              ${mediaLink}
+            </div>
+          </div>
+        `;
+
+        const btn = card.querySelector(".track__btn");
+        const toggle = card.querySelector(".track__toggle");
+        btn.addEventListener("click", () => {
+          const opened = card.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(opened));
+          toggle.textContent = opened ? "Fermer −" : "Lire +";
+        });
+
+        card.querySelector(".mark-current-btn").addEventListener("click", () => {
+          currentTrackId = trackId;
+          card.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          toggle.textContent = "Fermer −";
+          updateCurrentState();
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    renderTracks("part1List", CONCERT_DATA.part1, 1);
+    renderTracks("part2List", CONCERT_DATA.part2, CONCERT_DATA.part1.length + 1);
+    updateCurrentState();
+
+    document.getElementById("jumpCurrentBtn").addEventListener("click", () => {
+      const target = document.querySelector(`[data-track-id="${currentTrackId}"]`);
+      if (target) {
+        target.classList.add("open");
+        target.querySelector(".track__btn").setAttribute("aria-expanded", "true");
+        target.querySelector(".track__toggle").textContent = "Fermer −";
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    toggleAllBtn.addEventListener("click", () => {
+      const cards = Array.from(document.querySelectorAll(".track"));
+      const allOpen = cards.every((c) => c.classList.contains("open"));
+      cards.forEach((c) => {
+        c.classList.toggle("open", !allOpen);
+        c.querySelector(".track__btn").setAttribute("aria-expanded", String(!allOpen));
+        c.querySelector(".track__toggle").textContent = !allOpen ? "Fermer −" : "Lire +";
+      });
+      toggleAllBtn.textContent = !allOpen ? "Tout replier" : "Tout déplier";
+    });
+
+    const theaterBtn = document.getElementById("theaterBtn");
+    theaterBtn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("theater-mode");
+      theaterBtn.textContent = active ? "Lumière normale" : "Salle sombre";
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) {
+        document.documentElement.removeAttribute("data-theme");
+        themeBtn.textContent = "Thème clair";
+      } else {
+        document.body.classList.remove("theater-mode");
+        theaterBtn.textContent = "Salle sombre";
+        document.documentElement.setAttribute("data-theme", "light");
+        themeBtn.textContent = "Thème sombre";
+      }
+    });
+  </script>
+</body>
+</html>
