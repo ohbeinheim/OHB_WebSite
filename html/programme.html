@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lato:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <style>
     :root {
       --gold:       #FFFFFF;
@@ -157,12 +158,27 @@
     }
 
     .hero-card,
-    .note-box {
+    .note-box,
+    .qr-box {
       background: var(--dark-2);
       border: 1px solid var(--dark-3);
       border-radius: var(--radius);
       padding: 24px 22px;
       margin-bottom: 20px;
+    }
+
+    /* Masqué pour les visiteurs par défaut ; visible uniquement avec ?qr=1 */
+    .qr-box,
+    #openQrPosterBtn {
+      display: none;
+    }
+
+    body.show-qr-tools .qr-box {
+      display: block;
+    }
+
+    body.show-qr-tools #openQrPosterBtn {
+      display: inline-block;
     }
 
     .hero-card h1 {
@@ -189,13 +205,15 @@
       color: var(--gold-pale);
     }
 
-    .note-box h2 {
+    .note-box h2,
+    .qr-box h2 {
       font-size: 1.55rem;
       margin-top: .35rem;
       margin-bottom: .65rem;
     }
 
-    .note-box p {
+    .note-box p,
+    .qr-box p {
       font-size: .95rem;
       color: var(--light);
     }
@@ -206,6 +224,86 @@
       font-style: italic;
       font-size: 1.15rem;
       color: var(--gold-pale);
+    }
+
+    .qr-box__layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .qr-box__canvas-wrap {
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 196px;
+      min-height: 196px;
+    }
+
+    .qr-box__controls {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qr-box__input {
+      width: 100%;
+      padding: .58rem .75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--dark-3);
+      background: var(--dark);
+      color: var(--white);
+      font-family: var(--ff-body);
+      font-size: .88rem;
+    }
+
+    .qr-box__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Mode Affiche Entrée de Salle */
+    .qr-poster-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0D0D0D;
+      color: #FFFFFF;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+      gap: 18px;
+    }
+
+    .qr-poster-overlay.active {
+      display: flex;
+    }
+
+    .qr-poster-overlay h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #FFFFFF;
+    }
+
+    .qr-poster-overlay__code {
+      background: #FFFFFF;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .qr-poster-overlay__url {
+      font-size: .95rem;
+      color: #C8C8C8;
+      word-break: break-all;
     }
 
     .toolbar {
@@ -433,6 +531,16 @@
       flex-wrap: wrap;
     }
 
+    @media print {
+      .topbar, .toolbar, .qr-box__controls, .footer-box {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+    }
+
     @media (max-width: 600px) {
       .track__body {
         padding: 0 16px 16px 18px;
@@ -445,6 +553,7 @@
     <div class="topbar">
       <a class="label" href="index.html">← Orchestre d'Harmonie de Beinheim</a>
       <div class="topbar__controls">
+        <button id="openQrPosterBtn" class="btn btn--sm" type="button">QR Entrée salle</button>
         <button id="theaterBtn" class="btn btn--sm" type="button">Salle sombre</button>
         <button id="themeBtn" class="btn btn--sm" type="button">Thème clair</button>
       </div>
@@ -463,6 +572,24 @@
       <h2 id="noteHeading"></h2>
       <p id="noteText"></p>
       <div id="noteSignature" class="note-box__sig"></div>
+    </section>
+
+    <section class="qr-box" id="qr-section" aria-label="QR Code d'accès au programme">
+      <div class="label">Entrée de la salle · Accès mobile</div>
+      <h2>QR Code du programme</h2>
+      <p>Scannez ce code avec votre smartphone pour ouvrir le programme, les anecdotes et le morceau en cours.</p>
+      <div class="qr-box__layout">
+        <div id="qrCodeContainer" class="qr-box__canvas-wrap"></div>
+        <div class="qr-box__controls">
+          <label class="label" for="qrUrlInput">Lien encodé dans le QR code</label>
+          <input id="qrUrlInput" class="qr-box__input" type="url" value="https://orchestrebeinheim.com/html/programme.html" />
+          <div class="qr-box__actions">
+            <button id="generateQrBtn" class="btn btn--sm" type="button">Mettre à jour</button>
+            <button id="fullscreenQrBtn" class="btn btn--sm" type="button">Afficher en grand</button>
+            <button id="printQrBtn" class="btn btn--sm" type="button">Imprimer</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <nav class="toolbar" aria-label="Navigation du programme">
@@ -501,6 +628,15 @@
     </footer>
   </div>
 
+  <!-- Affichage plein écran pour l'entrée de la salle -->
+  <div id="qrPosterOverlay" class="qr-poster-overlay" role="dialog" aria-modal="true" aria-label="QR Code d'entrée">
+    <div class="label">Orchestre d'Harmonie de Beinheim</div>
+    <h2 id="posterTitle">Scannez pour le programme</h2>
+    <div id="qrPosterCode" class="qr-poster-overlay__code"></div>
+    <div id="qrPosterUrl" class="qr-poster-overlay__url"></div>
+    <button id="closeQrPosterBtn" class="btn btn--sm" type="button">Fermer l'affichage</button>
+  </div>
+
   <script>
     // Modifie uniquement cet objet avant chaque concert
     const CONCERT_DATA = {
@@ -508,6 +644,7 @@
       subtitle: "Aimer. Jouer. Vibrer. — Depuis 2001 à Beinheim",
       date: "Dimanche 17 Janvier 2027",
       place: "Salle polyvalente — Beinheim",
+      qrUrl: "https://orchestrebeinheim.com/html/programme.html",
       noteHeading: "Mot de l'orchestre",
       noteText: "Nous sommes heureux de vous retrouver pour partager ce programme varié, entre grandes musiques de film, pages d'harmonie et moments conviviaux.",
       noteSignature: "Les musiciens et la direction musicale de l'OHB",
@@ -554,6 +691,12 @@
       ]
     };
 
+    const params = new URLSearchParams(window.location.search);
+    const showQrTools = params.get("qr") === "1";
+    if (showQrTools) {
+      document.body.classList.add("show-qr-tools");
+    }
+
     document.getElementById("concertTitle").textContent = CONCERT_DATA.title;
     document.getElementById("concertSubtitle").textContent = CONCERT_DATA.subtitle;
     document.getElementById("concertMeta").innerHTML =
@@ -563,6 +706,76 @@
     document.getElementById("noteSignature").textContent = CONCERT_DATA.noteSignature;
     document.getElementById("intermissionTitle").textContent = CONCERT_DATA.intermissionTitle;
     document.getElementById("intermissionText").textContent = CONCERT_DATA.intermissionText;
+
+    // Génération du QR code (activée uniquement avec ?qr=1)
+    const qrUrlInput = document.getElementById("qrUrlInput");
+    const qrContainer = document.getElementById("qrCodeContainer");
+    const posterCodeContainer = document.getElementById("qrPosterCode");
+    const posterUrlText = document.getElementById("qrPosterUrl");
+    const posterOverlay = document.getElementById("qrPosterOverlay");
+
+    const defaultUrl =
+      window.location.protocol.startsWith("http") && window.location.href
+        ? window.location.href.split("?")[0].split("#")[0]
+        : CONCERT_DATA.qrUrl;
+    qrUrlInput.value = defaultUrl;
+
+    function renderQrCodes(url) {
+      if (!showQrTools) return;
+      const cleanUrl = (url || "").trim() || CONCERT_DATA.qrUrl;
+      qrContainer.innerHTML = "";
+      posterCodeContainer.innerHTML = "";
+      posterUrlText.textContent = cleanUrl;
+
+      if (typeof QRCode === "undefined") {
+        qrContainer.textContent = "QR indisponible hors ligne";
+        return;
+      }
+
+      new QRCode(qrContainer, {
+        text: cleanUrl,
+        width: 172,
+        height: 172,
+        colorDark: "#0D0D0D",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      new QRCode(posterCodeContainer, {
+        text: cleanUrl,
+        width: 280,
+        height: 280,
+        colorDark: "#0D0D0D",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    if (showQrTools) {
+      window.addEventListener("DOMContentLoaded", () => {
+        renderQrCodes(qrUrlInput.value);
+      });
+
+      document.getElementById("generateQrBtn").addEventListener("click", () => {
+        renderQrCodes(qrUrlInput.value);
+      });
+
+      function openPoster() {
+        renderQrCodes(qrUrlInput.value);
+        posterOverlay.classList.add("active");
+      }
+
+      document.getElementById("fullscreenQrBtn").addEventListener("click", openPoster);
+      document.getElementById("openQrPosterBtn").addEventListener("click", openPoster);
+      document.getElementById("closeQrPosterBtn").addEventListener("click", () => {
+        posterOverlay.classList.remove("active");
+      });
+
+      document.getElementById("printQrBtn").addEventListener("click", () => {
+        renderQrCodes(qrUrlInput.value);
+        window.print();
+      });
+    }
 
     let currentTrackId = "track-1";
 
